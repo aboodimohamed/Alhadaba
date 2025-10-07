@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alhadaba Geophysical & Geology Services  | Dubai | United Arab Emirates</title>
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 0;
+            background-image: url('background-image.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #f0f0f0;
+            direction: ltr;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        header { 
+            text-align: center; 
+            border-bottom: 1px solid #555;
+            padding: 10px;
+            position: relative;
+            background-color: rgba(40, 40, 40, 0.9);
+        }
+        .hamburger {
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #b0b0b0;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+        .hamburger:hover {
+            transform: scale(1.2);
+        }
+        .hamburger.pulse {
+            animation: pulse 1s infinite;
+        }
+        main { 
+            width: 100%;
+            max-width: none;
+            margin: 0; 
+            padding: 20px;
+            text-align: left;
+            background-color: rgba(30, 30, 30, 0.95);
+            border-radius: 0;
+            box-shadow: none;
+        }
+        h1, h2, h3 { 
+            color: #d4af37;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        p {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+        a { 
+            text-decoration: none; 
+            color: #b0b0b0;
+        }
+        .back-to-top {
+            display: block;
+            margin: 20px 0;
+            padding: 10px 20px;
+            background-color: rgba(60, 60, 60, 0.9);
+            border-radius: 5px;
+            text-align: center;
+            transition: background-color 0.3s ease;
+            color: #f0f0f0;
+        }
+        .back-to-top:hover {
+            background-color: rgba(80, 80, 80, 0.9);
+        }
+        .contact { 
+            font-weight: bold; 
+            color: #8b4513;
+        }
+        .lang-toggle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #4a4a4a;
+            color: #f0f0f0;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .lang-toggle:hover {
+            background-color: #5a5a5a;
+            transform: scale(1.05);
+        }
+        .lang-en, .lang-ar {
+            display: none;
+        }
+        .lang-en {
+            display: block;
+        }
+        footer {
+            text-align: center; 
+            margin-top: 40px; 
+            padding: 20px; 
+            border-top: 1px solid #555;
+            background-color: rgba(40, 40, 40, 0.9);
+            color: #f0f0f0;
+        }
+        
+        #myNav {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #2a2a2a;
+            color: #f0f0f0;
+            padding-top: 60px;
+            transition: left 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 999;
+            text-align: left;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+        }
+        #myNav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        #myNav li {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #4a4a4a;
+            transition: all 0.3s ease;
+        }
+        #myNav li:hover {
+            background: #4a4a4a;
+            transform: translateX(10px);
+        }
+        #myNav a {
+            color: #f0f0f0;
+            text-decoration: none;
+        }
+        
+        .accordion {
+            background-color: rgba(50, 50, 50, 0.9);
+            color: #d4af37;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 18px;
+            margin-bottom: 10px;
+            transition: background-color 0.3s ease;
+            border-left: 4px solid #d4af37;
+            border-radius: 5px;
+        }
+        .accordion:hover {
+            background-color: rgba(70, 70, 70, 0.9);
+        }
+        .accordion.active {
+            background-color: rgba(80, 80, 80, 0.9);
+        }
+        .panel {
+            padding: 0 18px;
+            background-color: rgba(40, 40, 40, 0.9);
+            overflow: hidden;
+            margin-bottom: 20px;
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            border-radius: 5px;
+            color: #f0f0f0;
+        }
+        .panel.show {
+            max-height: 500px;
+            opacity: 1;
+        }
+        
+        #about {
+            background-image: url('imageus.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+        }
+        #about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            z-index: 1;
+        }
+        #about > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        #services ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            color: #f0f0f0;
+        }
+        #services li {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: rgba(50, 50, 50, 0.9);
+            border: 1px solid #4a4a4a;
+            border-radius: 8px;
+            transition: box-shadow 0.3s ease;
+            color: #f0f0f0;
+        }
+        #services li:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+        .service-image {
+            width: 200px;
+            height: auto;
+            margin: 10px auto 0;
+            display: block;
+            border-radius: 5px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+        .service-image.zoom-in {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .service-image:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+        
+        [dir="rtl"] {
+            direction: rtl;
+            text-align: right;
+        }
+        [dir="rtl"] #services ul {
+            padding-right: 20px;
+            padding-left: 0;
+        }
+
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="top">
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+        <button class="lang-toggle" onclick="toggleLanguage()">العربية</button>
+        <img src="imagehed.jpg" alt="شعار Alhadaba" style="width: 150px; height: auto; margin-bottom: 10px; opacity: 0; animation: fadeInUp 1s ease 0.5s forwards;">
+        <h1 class="lang-en">Alhadaba Geophysical & Geology Services  | Dubai | United Arab Emirates</h1>
+        <h1 class="lang-ar" dir="rtl">خدمات الدراسات الجيوفيزيائية والجيولوجية الهضبة  | دبي | الإمارات العربية المتحدة</h1>
+    </header>
+
+    
+    <nav id="myNav" class="nav-menu">
+        <ul>
+            <li><a href="#home" onclick="toggleMenu()">الصفحة الرئيسية (Home)</a></li>
+            <li><a href="#about" onclick="toggleMenu()">نبذة عنا (About Us)</a></li>
+            <li><a href="#services" onclick="toggleMenu()">خدماتنا (Services)</a></li>
+            <li><a href="#contact" onclick="toggleMenu()">تواصل معنا (Contact Us)</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        
+        <section id="home" class="lang-en">
+            <h2>Welcome to Alhadaba</h2>
+            <p>Your trusted partner in geophysical and geological services.</p>
+        </section>
+        <section id="home" class="lang-ar" dir="rtl">
+            <h2>مرحبا بك في الهضبة</h2>
+            <p>شريكك الموثوق في الخدمات الجيوفيزيائية والجيولوجية.</p>
+        </section>
+
+        
+        <section id="about">
+            <button class="accordion active lang-en" onclick="toggleAccordion(this)">About Us</button>
+            <div class="panel show lang-en">
+                <p>We offer optimal solutions. Alhadaba Geophysical & Geological Studies & Services provides highly accurate geology surveying, soil and concrete testing services. We established recently in 2022 by a team of experts with over 25 years of international experience in soil and building materials testing, and geological and geophysical studies, the company specializes in data collection and analysis. Its expertise has been utilized by major local and international clients worldwide. The company is committed to using the latest equipment and technologies in the field of research and studies.</p>
+            </div>
+
+            <button class="accordion active lang-ar" dir="rtl" onclick="toggleAccordion(this)">عن الشركة</button>
+            <div class="panel show lang-ar" dir="rtl">
+                <p>نحن نوفر حلولاً مثالية. تقدم الهضبة للدراسات الجيوفيزيائية والجيولوجية خدمات مسح جيولوجي دقيقة للغاية، واختبارات التربة والخرسانة. تأسست الشركة مؤخراً في عام 2022 بواسطة فريق من الخبراء الذين لديهم أكثر من 25 عاماً من الخبرة الدولية في اختبار التربة ومواد البناء، والدراسات الجيولوجية والجيوفيزيائية، وتتخصص الشركة في جمع البيانات وتحليلها. تم استخدام خبرتها من قبل عملاء محليين ودوليين رئيسيين في جميع أنحاء العالم. تلتزم الشركة باستخدام أحدث المعدات والتقنيات في مجال البحث والدراسات.</p>
+            </div>
+        </section>
+
+        
+        <section id="services">
+            <h2 class="lang-en">Our Services</h2>
+            <h2 class="lang-ar" dir="rtl">خدماتنا</h2>
+            
+            <div class="lang-en">
+                <ul>
+                    <li>
+                        <strong>Soil and building materials testing services.</strong>
+                        <img src="image4.jpg" class="service-image" alt="Soil Testing" style="animation-delay: 0.5s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>Concrete testing services.</strong>
+                        <img src="image6.jpg" class="service-image" alt="Concrete Testing" style="animation-delay: 0.7s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>Geological surveys and exploration of areas.</strong>
+                        <img src="image3.jpg" class="service-image" alt="Geological Survey" style="animation-delay: 0.9s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>Geophysical studies (SEISMIC SURVEYING).</strong>
+                        <img src="image7.jpg" class="service-image" alt="Seismic Survey" style="animation-delay: 1.1s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>Exploration studies for gold and mineral deposits.</strong>
+                        <img src="image1.jpg" class="service-image" alt="Mineral Exploration" style="animation-delay: 1.3s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>Marble and granite quarries Studies.</strong>
+                        <img src="image5.jpg" class="service-image" alt="Marble and granite quarries" style="animation-delay: 1.3s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>Under Groundwater exploration studies.</strong>
+                        <img src="image8.jpg" class="service-image" alt="Under Groundwater exploration" style="animation-delay: 1.3s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>Water quality and suitability.</strong>
+                        <img src="image2.jpg" class="service-image" alt="Water Quality" style="animation-delay: 1.5s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="lang-ar" dir="rtl">
+                <ul>
+                    <li>
+                        <strong>خدمات اختبار التربة ومواد البناء.</strong>
+                        <img src="image4.jpg" class="service-image" alt="Soil Testing" style="animation-delay: 0.5s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>خدمات اختبار الخرسانة.</strong>
+                        <img src="image6.jpg" class="service-image" alt="Concrete Testing" style="animation-delay: 0.7s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>المسوحات الجيولوجية واستكشاف المناطق.</strong>
+                        <img src="image3.jpg" class="service-image" alt="Geological Survey" style="animation-delay: 0.9s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>الدراسات الجيوفيزيائية (مسح زلزالي).</strong>
+                        <img src="image7.jpg" class="service-image" alt="Seismic Survey" style="animation-delay: 1.1s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>دراسات استكشاف الذهب والرواسب المعدنية.</strong>
+                        <img src="image1.jpg" class="service-image" alt="Mineral Exploration" style="animation-delay: 1.3s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>دراسات محاجر الرخام والجرانيت.</strong>
+                        <img src="image5.jpg" class="service-image" alt="Marble and granite quarries" style="animation-delay: 1.3s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>دراسات استكشاف المياه الجوفية.</strong>
+                        <img src="image8.jpg" class="service-image" alt="Under Groundwater exploration" style="animation-delay: 1.3s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                    <li>
+                        <strong>جودة المياه وملاءمتها.</strong>
+                        <img src="image2.jpg" class="service-image" alt="Water Quality" style="animation-delay: 1.5s;" onload="this.classList.add('zoom-in')">
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        
+        <section id="contact">
+            <h2 class="lang-en">Contact Us</h2>
+            <h2 class="lang-ar" dir="rtl">تواصل معنا</h2>
+            <p class="contact lang-en">Talk To Expert : <a href="tel:+971509515710">+971 509515710</a></p>
+            <p class="contact lang-ar" dir="rtl">تحدث إلى الخبير: <a href="tel:+971509515710">+971 509515710</a></p>
+            <p class="contact lang-en">Email : <a href="mailto:alhadabageostdudies@proton.me">alhadabageostdudies@proton.me</a></p>
+            <p class="contact lang-ar" dir="rtl">البريد الإلكتروني: <a href="mailto:alhadabageostdudies@proton.me">alhadabageostdudies@proton.me</a></p>
+        </section>
+
+        
+        <a href="#top" class="back-to-top lang-en">Back to Top</a>
+        <a href="#top" class="back-to-top lang-ar" dir="rtl">العودة إلى الأعلى</a>
+    </main>
+
+    <footer>
+        <p class="lang-en">&copy; 2025 Alhadaba Geophysical & Geology Services </p>
+        <p class="lang-ar" dir="rtl">&copy; 2025 خدمات الدراسات الجيوفيزيائية والجيولوجية الهضبة </p>
+    </footer>
+
+    <script>
+        
+        function toggleLanguage() {
+            const enElements = document.querySelectorAll('.lang-en');
+            const arElements = document.querySelectorAll('.lang-ar');
+            const button = document.querySelector('.lang-toggle');
+            
+            if (enElements[0].style.display === 'block' || !enElements[0].style.display) {
+                enElements.forEach(el => el.style.display = 'none');
+                arElements.forEach(el => el.style.display = 'block');
+                button.textContent = 'English';
+                document.documentElement.lang = 'ar';
+                document.body.dir = 'rtl';
+            } else {
+                enElements.forEach(el => el.style.display = 'block');
+                arElements.forEach(el => el.style.display = 'none');
+                button.textContent = 'العربية';
+                document.documentElement.lang = 'en';
+                document.body.dir = 'ltr';
+            }
+        }
+
+        
+        function toggleMenu() {
+            const nav = document.getElementById('myNav');
+            const hamburger = document.querySelector('.hamburger');
+            if (nav.style.left === '0px' || !nav.style.left) {
+                nav.style.left = '-250px';
+                hamburger.classList.remove('pulse');
+            } else {
+                nav.style.left = '0px';
+                hamburger.classList.add('pulse');
+            }
+        }
+
+        
+        function toggleAccordion(button) {
+            const panel = button.nextElementSibling;
+            button.classList.toggle('active');
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+                panel.classList.remove('show');
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + 'px';
+                panel.classList.add('show');
+            }
+        }
+
+        
+        window.onclick = function(event) {
+            const nav = document.getElementById('myNav');
+            const hamburger = document.querySelector('.hamburger');
+            if (event.target === nav) {
+                nav.style.left = '-250px';
+                hamburger.classList.remove('pulse');
+            }
+        }
+    </script>
+</body>
+</html>
